@@ -59,3 +59,10 @@ programming error and raises `ValueError` immediately. Note also that
 `connect_with_deadline` does not reset the clock between addresses — a second
 address gets only the time the first one left behind, which is the point, but
 it can surprise anyone who expects each attempt to get the full timeout.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
